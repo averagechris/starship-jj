@@ -1,6 +1,22 @@
 # Upstream review
 
-Reviewed on 2026-10-09 against
+On 2026-12-12, upstream `main` still pointed to `74c94705bad6f0f8019db6a4eb093611818dd94a`.
+There were no new commits to port. The fork refreshed its own flake and Cargo
+locks, retaining the fleet revision and jj 0.44 API. The `pest` family stays
+at 2.8.8 because 2.9.7 adds `ar_archive_writer` through its stack guard, and
+the repository does not allow `Apache-2.0 WITH LLVM-exception`.
+
+The refresh clears five RustSec vulnerabilities in `libz-sys` and `serde_json`.
+Three transitive dependencies still trigger warnings: `sapling-streampager`
+0.12 requires `lru` 0.16 (RUSTSEC-2026-0253 needs 0.18.2 or newer),
+`faster-hex` 0.10.1 requires `heapless` 0.8 (RUSTSEC-2026-0574 through
+0582 need 0.9.4 or newer), and jj still depends on `chrono`
+(RUSTSEC-2026-0543, unmaintained with no patched version). The last one
+fails `cargo deny`; no policy exceptions were added.
+
+## 2026-10-09
+
+Reviewed against
 [lanastara_foss/starship-jj](https://gitlab.com/lanastara_foss/starship-jj).
 The upstream `main` cutoff is `74c94705bad6f0f8019db6a4eb093611818dd94a`.
 All three commits after the previous cutoff, `8ca6a957`, were reviewed.
