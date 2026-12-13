@@ -65,6 +65,8 @@
               inherit pname version;
               src = lib.cleanSource ./.;
               cargoLock.lockFile = ./Cargo.lock;
+              # Keep libgit2 bundled rather than requiring it on the release host.
+              dontCargoUseSystemLibs = true;
               buildFeatures = features;
               buildInputs = [ openssl ];
               nativeBuildInputs = [ pkg-config ];
