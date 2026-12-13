@@ -15,8 +15,6 @@
   files, manually publish the four archive/sidecar assets, and dispatch Pages.
   No app or workflow automatically creates a GitHub Release or refreshes Pages.
   Lower-level `prepare-release` and `release-tag` helpers are recovery-only.
-  `.builds/` and `builds/release-linux-x86_64.yml` are archival SourceHut
-  material; do not submit them or dual-publish a new release.
   `nix run .#ci-fmt`, `ci-clippy`, and `ci-test` are also in `.jj-lint.toml`.
 - Build: `cargo build --locked` (or `nix develop -c cargo build`)
 - Run: `cargo run -- starship prompt` to print the prompt for the current repo

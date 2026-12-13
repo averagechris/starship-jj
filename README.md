@@ -32,7 +32,6 @@ starship plugin for jj
 
 Prebuilt macOS Apple silicon and Linux x86_64 archives are available from the
 [GitHub Releases page](https://github.com/averagechris/starship-jj/releases).
-Older releases remain available from the historical SourceHut project.
 
 With Nix:
 
@@ -165,5 +164,4 @@ Rationale: Starship invokes this binary frequently; disabling implicit `.env` an
 ## Releasing
 
 Maintainers should follow [`docs/release.md`](docs/release.md). New releases are
-built on GitHub and published manually; the old SourceHut build manifests are
-archival only.
+built on GitHub and published manually.

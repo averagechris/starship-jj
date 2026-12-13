@@ -3,7 +3,7 @@
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
 
-    fleet.url = "github:averagechris/fleet/fd9495913d763251b3c35f195a48473ce184f484";
+    fleet.url = "github:averagechris/fleet/57f61be30619a89c932f7b0aeb80214b91c690d0";
 
     fenix = {
       url = "github:nix-community/fenix";
@@ -93,7 +93,6 @@
         # preset; ci-fmt stays local because it adds the repo's nixfmt gate.
         fleetApps = fleet.lib.fleet.presets.rust {
           inherit pkgs self;
-          srhtPackage = fleet.packages.${system}.srht;
           pname = "starship-jj";
           releaseBackend = "github";
           releaseValidationApps = [ "ci-release-contract" ];
