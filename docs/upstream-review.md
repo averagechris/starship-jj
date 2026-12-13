@@ -2,7 +2,7 @@
 
 On 2026-12-12, upstream `main` still pointed to `74c94705bad6f0f8019db6a4eb093611818dd94a`.
 There were no new commits to port. A separate dependency pass updated the fork
-to jj 0.48, built 0.9 and Fleet `fd9495913d76`. The `pest` family stays
+to jj 0.48, built 0.9 and Fleet `57f61be30619`. The `pest` family stays
 at 2.8.8 because 2.9.7 adds `ar_archive_writer` through its stack guard, and
 the repository does not allow `Apache-2.0 WITH LLVM-exception`.
 
