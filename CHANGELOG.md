@@ -9,6 +9,7 @@ app; fork releases are tagged `vX.Y.Z` (upstream tags 0.5.0–0.7.0 are unprefix
 
 ### Changed
 
+- Update the prompt to Jujutsu 0.48 and refresh build and test dependencies.
 - Adopt the fail-safe, resumable fleet release workflow.
 
 ## v1.0.1 - 2026-08-06

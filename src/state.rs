@@ -9,6 +9,7 @@ use jj_cli::{
 use jj_lib::{
     backend::CommitId,
     commit::Commit,
+    conflicts::{ConflictMarkerStyle, ConflictMaterializeOptions},
     copies::CopyRecords,
     fileset::FilesetExpression,
     merged_tree::MergedTree,
@@ -171,7 +172,7 @@ impl State {
         let commit = self.commit(command_helper)?;
         let parent_tree = commit
             .as_ref()
-            .map(|c| c.parent_tree(repo.as_ref()).block_on())
+            .map(|c| c.parent_tree(repo.index()).block_on())
             .transpose()?;
         self.parent_tree = Some(parent_tree);
         Ok(())
@@ -226,12 +227,16 @@ impl State {
             let records = get_copy_records(store, parent, commit.id(), &matcher).block_on()?;
             copy_records.add_records(records);
         }
-        let tree_diff = parent_tree.diff_stream_with_copies(tree, &matcher, &copy_records);
+        let tree_diff = parent_tree.diff_with_copies(tree, &matcher, &copy_records);
         let stats = DiffStats::calculate(
             repo.store(),
             tree_diff,
             &DiffStatOptions::default(),
-            jj_lib::conflicts::ConflictMarkerStyle::Diff,
+            &ConflictMaterializeOptions {
+                marker_style: ConflictMarkerStyle::Diff,
+                marker_len: None,
+                merge: store.merge_options().clone(),
+            },
         )
         .block_on()?;
 

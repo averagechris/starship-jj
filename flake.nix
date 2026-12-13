@@ -3,7 +3,7 @@
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
 
-    fleet.url = "github:averagechris/fleet/ab828532afb4cd8fcf2835051d21b4c55b65609d";
+    fleet.url = "github:averagechris/fleet/fd9495913d763251b3c35f195a48473ce184f484";
 
     fenix = {
       url = "github:nix-community/fenix";
