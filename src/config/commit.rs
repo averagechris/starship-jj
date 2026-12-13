@@ -2,6 +2,7 @@ use std::io::Write;
 
 use jj_cli::command_error::CommandError;
 use jj_lib::id_prefix::IdPrefixIndex;
+use pollster::FutureExt as _;
 #[cfg(feature = "json-schema")]
 use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
@@ -213,8 +214,9 @@ impl Commit {
             return Ok(());
         };
         let commit_id = commit.id().clone();
-        let commit_idx =
-            IdPrefixIndex::empty().shortest_commit_prefix_len(repo.as_ref(), &commit_id)?;
+        let commit_idx = IdPrefixIndex::empty()
+            .shortest_commit_prefix_len(repo.as_ref(), &commit_id)
+            .block_on()?;
         data.commit.commit_id = Some((commit_id, commit_idx));
         Ok(())
     }
@@ -233,8 +235,9 @@ impl Commit {
             return Ok(());
         };
         let change_id = commit.change_id().clone();
-        let change_idx =
-            IdPrefixIndex::empty().shortest_change_prefix_len(repo.as_ref(), &change_id)?;
+        let change_idx = IdPrefixIndex::empty()
+            .shortest_change_prefix_len(repo.as_ref(), &change_id)
+            .block_on()?;
         data.commit.change_id = Some((change_id, change_idx));
         Ok(())
     }

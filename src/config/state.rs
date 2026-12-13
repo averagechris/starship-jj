@@ -194,7 +194,7 @@ impl State {
             let revs = workspace_helper
                 .parse_revset(&Ui::null(), &RevisionArg::from("immutable()".to_string()))?;
 
-            let immutable = revs.evaluate_to_commit_ids()?;
+            let immutable = pollster::block_on(revs.evaluate_to_commit_ids())?;
 
             let immutable_commit_id = commit_id.clone();
             data.commit.warnings.immutable = Some(pollster::block_on(immutable.any(move |id| {
@@ -219,7 +219,7 @@ impl State {
                 return Ok(());
             };
             let change_id = commit.change_id();
-            let change = repo.resolve_change_id(change_id)?;
+            let change = pollster::block_on(repo.resolve_change_id(change_id))?;
 
             let resolved_len = change.as_ref().map(|commits| {
                 commits
